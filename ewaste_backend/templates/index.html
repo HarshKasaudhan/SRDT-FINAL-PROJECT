@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ई-waste - Electronic Waste Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .hidden { display: none; }
+        .active-tab {
+            background-color: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-500 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">♻️</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">ई-waste</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="showSection('home')" class="nav-btn text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</button>
+                    <button onclick="showSection('products')" class="nav-btn text-gray-700 hover:text-blue-600 font-medium transition-colors">Products</button>
+                    <button onclick="showSection('redeem')" class="nav-btn text-gray-700 hover:text-blue-600 font-medium transition-colors">Redeem</button>
+                    <button onclick="showSection('customer-service')" class="nav-btn text-gray-700 hover:text-blue-600 font-medium transition-colors">Customer Service</button>
+                </nav>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <div class="relative hidden sm:block">
+                        <input type="text" id="searchInput" placeholder="Search products..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                            <span class="text-gray-400">🔍</span>
+                        </div>
+                    </div>
+
+                    <!-- Cart -->
+                    <button onclick="showSection('cart')" class="relative p-2 text-gray-700 hover:text-blue-600 transition-colors">
+                        <span class="text-xl">🛒</span>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Credits -->
+                    <div class="flex items-center space-x-2 bg-yellow-100 px-3 py-2 rounded-lg">
+                        <span class="text-yellow-600">💰</span>
+                        <span id="userCredits" class="font-semibold text-yellow-800">₹250</span>
+                    </div>
+
+                    <!-- Account -->
+                    <button onclick="showSection('account')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Account</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <!-- Hero Section -->
+        <div class="gradient-bg text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-5xl font-bold mb-6">Turn Your E-Waste Into Rewards</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Exchange your old electronics for credits and redeem amazing vouchers from Amazon, Flipkart and more!</p>
+                <button onclick="showSection('products')" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Start Recycling</button>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h3 class="text-3xl font-bold text-center mb-12">Why Choose ई-waste?</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                    <div class="text-4xl mb-4">🌱</div>
+                    <h4 class="text-xl font-semibold mb-3">Eco-Friendly</h4>
+                    <p class="text-gray-600">Help protect the environment by properly recycling electronic waste</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                    <div class="text-4xl mb-4">💳</div>
+                    <h4 class="text-xl font-semibold mb-3">Earn Credits</h4>
+                    <p class="text-gray-600">Get instant credits for your old electronics that you can redeem</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-lg card-hover">
+                    <div class="text-4xl mb-4">🎁</div>
+                    <h4 class="text-xl font-semibold mb-3">Amazing Rewards</h4>
+                    <p class="text-gray-600">Redeem credits for vouchers from top brands like Amazon & Flipkart</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <h2 class="text-3xl font-bold mb-8">Product Catalog</h2>
+            
+            <!-- Categories -->
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button onclick="filterProducts('all')" class="category-btn active-tab px-4 py-2 rounded-lg font-medium transition-colors">All</button>
+                <button onclick="filterProducts('chargers')" class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">Chargers</button>
+                <button onclick="filterProducts('phones')" class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">Phones</button>
+                <button onclick="filterProducts('laptops')" class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">Laptops</button>
+                <button onclick="filterProducts('accessories')" class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">Accessories</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" class="section hidden">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <h2 class="text-3xl font-bold mb-8">Your Cart</h2>
+            <div id="cartItems" class="space-y-4">
+                <div class="text-center py-12 text-gray-500">
+                    <div class="text-6xl mb-4">🛒</div>
+                    <p class="text-xl">Your cart is empty</p>
+                    <button onclick="showSection('products')" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">Browse Products</button>
+                </div>
+            </div>
+            <div id="cartSummary" class="hidden mt-8 bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold">Total Credits:</span>
+                    <span id="cartTotal" class="text-2xl font-bold text-green-600">₹0</span>
+                </div>
+                <button onclick="processCart()" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">Process Items</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redeem Section -->
+    <section id="redeem" class="section hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <h2 class="text-3xl font-bold mb-8">Redeem Your Credits</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-semibold">Available Credits</h3>
+                        <p class="text-gray-600">Use your credits to get amazing vouchers</p>
+                    </div>
+                    <div class="text-3xl font-bold text-green-600" id="redeemCredits">₹250</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">A</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Amazon Voucher</h4>
+                            <p class="text-sm text-gray-600">₹100 - ₹5000</p>
+                        </div>
+                    </div>
+                    <button onclick="redeemVoucher('amazon', 100)" class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition-colors">Redeem ₹100</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">F</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Flipkart Voucher</h4>
+                            <p class="text-sm text-gray-600">₹100 - ₹5000</p>
+                        </div>
+                    </div>
+                    <button onclick="redeemVoucher('flipkart', 100)" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors">Redeem ₹100</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">₹</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">PayTM Cash</h4>
+                            <p class="text-sm text-gray-600">₹50 - ₹2000</p>
+                        </div>
+                    </div>
+                    <button onclick="redeemVoucher('paytm', 50)" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors">Redeem ₹50</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Service Section -->
+    <section id="customer-service" class="section hidden">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <h2 class="text-3xl font-bold mb-8">Customer Service</h2>
+            
+            <!-- Contact Options -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">📞 Call Us</h3>
+                    <p class="text-gray-600 mb-4">Speak directly with our support team</p>
+                    <p class="text-lg font-semibold text-blue-600">1800-123-4567</p>
+                    <p class="text-sm text-gray-500">Mon-Sat: 9 AM - 6 PM</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">💬 Live Chat</h3>
+                    <p class="text-gray-600 mb-4">Get instant help from our team</p>
+                    <button onclick="startChat()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">Start Chat</button>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-semibold mb-6">Contact Us</h3>
+                <form onsubmit="submitContactForm(event)" class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Your Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <input type="email" placeholder="Your Email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <input type="text" placeholder="Subject" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <textarea placeholder="Your Message" rows="5" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                    <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">Send Message</button>
+                </form>
+            </div>
+
+            <!-- FAQ -->
+            <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-semibold mb-6">Frequently Asked Questions</h3>
+                <div class="space-y-4">
+                    <div class="border-b pb-4">
+                        <button onclick="toggleFAQ(1)" class="flex justify-between items-center w-full text-left font-medium">
+                            <span>How do I get credits for my e-waste?</span>
+                            <span id="faq1-icon">+</span>
+                        </button>
+                        <div id="faq1" class="hidden mt-2 text-gray-600">
+                            Simply add your electronic items to the cart, and we'll calculate the credits based on the item's condition and type. Once processed, credits are added to your account instantly.
+                        </div>
+                    </div>
+                    <div class="border-b pb-4">
+                        <button onclick="toggleFAQ(2)" class="flex justify-between items-center w-full text-left font-medium">
+                            <span>How long does it take to receive vouchers?</span>
+                            <span id="faq2-icon">+</span>
+                        </button>
+                        <div id="faq2" class="hidden mt-2 text-gray-600">
+                            Vouchers are delivered instantly to your registered email address once you redeem your credits. Check your spam folder if you don't see it in your inbox.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Section -->
+    <section id="account" class="section hidden">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <div id="loginForm" class="bg-white p-8 rounded-xl shadow-lg max-w-md mx-auto">
+                <h2 class="text-2xl font-bold mb-6 text-center">Login to Your Account</h2>
+                <form onsubmit="login(event)" class="space-y-4">
+                    <input type="email" placeholder="Email Address" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="password" placeholder="Password" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">Login</button>
+                </form>
+                <div class="text-center mt-4">
+                    <button onclick="showSignup()" class="text-blue-600 hover:underline">Don't have an account? Sign up</button>
+                </div>
+            </div>
+
+            <div id="signupForm" class="hidden bg-white p-8 rounded-xl shadow-lg max-w-md mx-auto">
+                <h2 class="text-2xl font-bold mb-6 text-center">Create Account</h2>
+                <form onsubmit="signup(event)" class="space-y-4">
+                    <input type="text" placeholder="Full Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="email" placeholder="Email Address" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="tel" placeholder="Phone Number" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="password" placeholder="Password" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors">Sign Up</button>
+                </form>
+                <div class="text-center mt-4">
+                    <button onclick="showLogin()" class="text-blue-600 hover:underline">Already have an account? Login</button>
+                </div>
+            </div>
+
+            <div id="userDashboard" class="hidden">
+                <h2 class="text-3xl font-bold mb-8">Your Dashboard</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4">Account Overview</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span>Total Credits Earned:</span>
+                                <span class="font-semibold text-green-600">₹1,250</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Available Credits:</span>
+                                <span class="font-semibold text-blue-600">₹250</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Items Recycled:</span>
+                                <span class="font-semibold">23</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4">Recent Activity</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span>Phone Charger</span>
+                                <span class="text-green-600">+₹25</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Old Laptop</span>
+                                <span class="text-green-600">+₹150</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Amazon Voucher</span>
+                                <span class="text-red-600">-₹100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-500 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">♻️</span>
+                        </div>
+                        <h3 class="text-xl font-bold">ई-waste</h3>
+                    </div>
+                    <p class="text-gray-400">Making e-waste management rewarding and sustainable for everyone.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="showSection('home')" class="hover:text-white transition-colors">Home</button></li>
+                        <li><button onclick="showSection('products')" class="hover:text-white transition-colors">Products</button></li>
+                        <li><button onclick="showSection('redeem')" class="hover:text-white transition-colors">Redeem</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="showSection('customer-service')" class="hover:text-white transition-colors">Contact Us</button></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>📧 support@ewaste.com</p>
+                        <p>📞 1800-123-4567</p>
+                        <p>📍 Lucknow, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ई-waste. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            { id: 1, name: 'Phone Charger', category: 'chargers', credits: 25, image: '🔌', condition: 'Working' },
+            { id: 2, name: 'Laptop Charger', category: 'chargers', credits: 45, image: '🔌', condition: 'Working' },
+            { id: 3, name: 'Old Smartphone', category: 'phones', credits: 120, image: '📱', condition: 'Working' },
+            { id: 4, name: 'Broken Phone', category: 'phones', credits: 50, image: '📱', condition: 'Damaged' },
+            { id: 5, name: 'Old Laptop', category: 'laptops', credits: 200, image: '💻', condition: 'Working' },
+            { id: 6, name: 'Tablet', category: 'accessories', credits: 80, image: '📱', condition: 'Working' },
+            { id: 7, name: 'Headphones', category: 'accessories', credits: 30, image: '🎧', condition: 'Working' },
+            { id: 8, name: 'USB Cable', category: 'accessories', credits: 15, image: '🔌', condition: 'Working' }
+        ];
+
+        let cart = [];
+        let userCredits = 250;
+        let currentUser = null;
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Update active nav button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'font-bold');
+                btn.classList.add('text-gray-700');
+            });
+        }
+
+        // Product functions
+        function displayProducts(productsToShow = products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = productsToShow.map(product => `
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">${product.image}</div>
+                    <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                    <p class="text-gray-600 text-sm mb-2">Condition: ${product.condition}</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-green-600">₹${product.credits}</span>
+                        <span class="text-sm text-gray-500">Credits</span>
+                    </div>
+                    <button onclick="addToCart(${product.id})" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            // Update active category button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.add('active-tab');
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+
+            const filteredProducts = category === 'all' ? products : products.filter(p => p.category === category);
+            displayProducts(filteredProducts);
+        }
+
+        // Cart functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            showNotification(`${product.name} added to cart!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalCredits = cart.reduce((sum, item) => sum + (item.credits * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <div class="text-6xl mb-4">🛒</div>
+                        <p class="text-xl">Your cart is empty</p>
+                        <button onclick="showSection('products')" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">Browse Products</button>
+                    </div>
+                `;
+                cartSummary.classList.add('hidden');
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="bg-white p-4 rounded-lg shadow flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-2xl">${item.image}</span>
+                            <div>
+                                <h4 class="font-semibold">${item.name}</h4>
+                                <p class="text-gray-600">₹${item.credits} × ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="font-semibold text-green-600">₹${item.credits * item.quantity}</span>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+                cartSummary.classList.remove('hidden');
+                cartTotal.textContent = `₹${totalCredits}`;
+            }
+        }
+
+        function processCart() {
+            if (cart.length === 0) return;
+            
+            const totalCredits = cart.reduce((sum, item) => sum + (item.credits * item.quantity), 0);
+            userCredits += totalCredits;
+            
+            updateCreditsDisplay();
+            cart = [];
+            updateCartDisplay();
+            
+            showNotification(`Success! ₹${totalCredits} credits added to your account!`);
+        }
+
+        // Credit and redeem functions
+        function updateCreditsDisplay() {
+            document.getElementById('userCredits').textContent = `₹${userCredits}`;
+            document.getElementById('redeemCredits').textContent = `₹${userCredits}`;
+        }
+
+        function redeemVoucher(platform, amount) {
+            if (userCredits >= amount) {
+                userCredits -= amount;
+                updateCreditsDisplay();
+                showNotification(`Success! ${platform.toUpperCase()} voucher of ₹${amount} sent to your email!`);
+            } else {
+                showNotification('Insufficient credits! Add more items to your cart.', 'error');
+            }
+        }
+
+        // Authentication functions
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+        }
+
+        function showSignup() {
+            document.getElementById('signupForm').classList.remove('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+        }
+
+        function login(event) {
+            event.preventDefault();
+            currentUser = { name: 'John Doe', email: 'john@example.com' };
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('userDashboard').classList.remove('hidden');
+            showNotification('Welcome back!');
+        }
+
+        function signup(event) {
+            event.preventDefault();
+            currentUser = { name: 'New User', email: 'user@example.com' };
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('userDashboard').classList.remove('hidden');
+            showNotification('Account created successfully!');
+        }
+
+        // Customer service functions
+        function startChat() {
+            showNotification('Chat feature will be available soon! Please call us for immediate assistance.');
+        }
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            showNotification('Thank you for your message! We\'ll get back to you within 24 hours.');
+            event.target.reset();
+        }
+
+        function toggleFAQ(num) {
+            const faq = document.getElementById(`faq${num}`);
+            const icon = document.getElementById(`faq${num}-icon`);
+            
+            if (faq.classList.contains('hidden')) {
+                faq.classList.remove('hidden');
+                icon.textContent = '-';
+            } else {
+                faq.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        // Utility functions
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg text-white ${type === 'error' ? 'bg-red-500' : 'bg-green-500'}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm)
+            );
+            displayProducts(filteredProducts);
+        });
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+            updateCreditsDisplay();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'973c9c8bf6ad8ee8',t:'MTc1NTk3MzA5Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
