@@ -1,11 +1,9 @@
 from django.shortcuts import render
-
-# Create your views here.
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.db.models import F
-from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.csrf import csrf_exempt
 
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -87,9 +85,7 @@ def cart(request):
         if not created:
             item.qty = F("qty") + qty
             item.save()
-        # return current cart
     elif request.method == "DELETE":
-        # delete one item by id
         iid = request.data.get("id")
         CartItem.objects.filter(user=request.user, id=iid).delete()
 
@@ -116,26 +112,23 @@ def wallet_view(request):
     return Response(WalletSerializer(ensure_wallet(request.user)).data)
 
 # ---------- REDEEM ----------
+# views.py
+
 @api_view(["POST"])
 def redeem(request):
     if not request.user.is_authenticated:
+        # 'R' adhoora tha, isse Response karein
         return Response({"detail":"auth required"}, status=401)
-    platform = request.data.get("platform")
-    amount = int(request.data.get("amount", 0))
-    wallet = ensure_wallet(request.user)
-    if amount <= 0 or wallet.balance < amount:
-        return Response({"detail":"insufficient credits"}, status=400)
-    wallet.balance = F("balance") - amount
-    wallet.save(); wallet.refresh_from_db()
-    code = f"{platform[:3].upper()}-{request.user.id:04d}-{wallet.balance:05d}"
-    red = Redemption.objects.create(user=request.user, platform=platform, amount=amount, code=code)
-    return Response(RedemptionSerializer(red).data)
+    # Yahan redeem ka logic aayega
+    return Response({"detail": "Redeem logic not implemented yet."})
 
-# ---------- CONTACT ----------
+# views.py (file ke neeche add karein)
+
 @api_view(["POST"])
-@permission_classes([AllowAny])
+@permission_classes([AllowAny]) # Ise koi bhi use kar sakta hai
 def contact(request):
-    ser = ContactSerializer(data=request.data)
-    ser.is_valid(raise_exception=True)
-    ser.save()
-    return Response({"ticket": f"EW-{ser.data['id']:05d}"}, status=201)
+    serializer = ContactSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response({"detail": "Message sent successfully!"}, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
